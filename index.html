@@ -282,9 +282,15 @@
     .hero-tagline {
       font-family: var(--font-heading); font-style: italic; font-weight: 400;
       font-size: clamp(18px, 3vw, 30px); color: var(--color-sage);
-      margin-bottom: 24px; letter-spacing: 2px;
-      animation: fadeInUp 1.2s ease-out 0.2s both;
-      text-transform: uppercase;
+      margin-bottom: 8px; letter-spacing: 2px;
+      animation: fadeInUp 1.2s ease-out 0.4s both;
+      position: relative;
+    }
+    .hero-invite {
+      font-family: var(--font-heading); font-style: italic; font-weight: 400;
+      font-size: clamp(18px, 3vw, 30px); color: var(--color-sage);
+      margin-bottom: 20px; letter-spacing: 2px;
+      animation: fadeInUp 1.2s ease-out 0.5s both;
       position: relative;
     }
     .hero-tagline::before,
@@ -307,7 +313,8 @@
       font-family: var(--font-heading); font-weight: 600;
       font-size: clamp(48px, 9vw, 100px); color: var(--color-deep-maroon);
       letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 8px;
-      animation: fadeInUp 1.2s ease-out 0.4s both;
+      white-space: nowrap;
+      animation: fadeInUp 1.2s ease-out 0.3s both;
       text-shadow: 0 3px 12px rgba(197, 155, 71, 0.2);
       position: relative;
     }
@@ -327,19 +334,16 @@
       color: var(--color-sindoor);
       font-family: var(--font-script);
       font-weight: 400;
-      font-size: 1.1em;
+      font-size: 0.9em;
       display: inline-block;
-      margin: 0 6px;
+      margin: 0 0.06em;
+      vertical-align: middle;
       text-shadow: 0 2px 8px rgba(196, 30, 58, 0.3);
     }
     .hero-and {
-      font-family: var(--font-script);
-      font-size: clamp(32px, 6vw, 56px);
-      color: var(--color-gold);
-      display: block;
-      margin: 4px 0 16px;
-      animation: fadeInUp 1.2s ease-out 0.5s both;
-      text-shadow: 0 3px 12px rgba(197, 155, 71, 0.4);
+      display: inline;
+      margin: 0 0.08em;
+      animation: none;
     }
     .hero-date-venue {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 40px;
@@ -630,6 +634,15 @@
       position: relative;
       z-index: 1;
     }
+    .family-photo {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      position: relative; z-index: 1;
+    }
+    .bride-card .family-photo { object-position: center 25%; }
+    .groom-card .family-photo { object-position: center 35%; }
     .family-initial {
       font-family: var(--font-script);
       font-size: 64px;
@@ -1393,7 +1406,7 @@
   <!-- Navigation -->
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="#home" class="nav-brand" aria-label="Udiya & Harsh Home">U &amp; H</a>
+      <a href="#home" class="nav-brand" aria-label="Udiya & Harsh Home">U&h</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
         <li><a href="#families" class="nav-link" data-section="families">Families</a></li>
@@ -1413,14 +1426,14 @@
         <h1 id="hero-title" class="sr-only">Udiya &amp; Harsh Wedding Invitation</h1>
         <div class="ornament-large" aria-hidden="true" style="margin-bottom: 16px;">✧</div>
         <div class="hero-monogram-wrapper" aria-hidden="true">
-          <div class="hero-monogram">#UdiyaWedsHarsh</div>
+          <div class="hero-monogram">Udiya &amp; Harsh</div>
         </div>
         <div class="ornament" aria-hidden="true" style="margin: 8px 0 16px;">✦ ✧ ✦</div>
         <p class="hero-tagline">Together with their families</p>
-        <h2 class="hero-names">Udiya <span class="hero-and">&amp;</span> Harsh</h2>
+        <p class="hero-invite">Invite you to celebrate love, laughter, and new beginnings</p>
         <div class="hero-date-venue">
-          <div><i class="ti ti-calendar" aria-hidden="true"></i> 15th &amp; 16th February 2027</div>
-          <div><i class="ti ti-map-pin" aria-hidden="true"></i> Jaipur, Rajasthan</div>
+          <div><i class="ti ti-calendar" aria-hidden="true"></i> 15th &amp; 16th Feb'27</div>
+          <div><i class="ti ti-map-pin" aria-hidden="true"></i> Beelwa Palace, Jaipur</div>
         </div>
         <div class="hero-divider" aria-hidden="true"></div>
         <div class="hero-cta">
@@ -1460,16 +1473,16 @@
         <div class="families-grid">
           <div class="ornament" style="grid-column: 1 / -1; text-align: center; margin-bottom: 16px;" aria-hidden="true">✧ ✦ ✧</div>
           <article class="family-card bride-card reveal">
-            <div class="family-icon" aria-hidden="true"><span class="family-initial">U</span></div>
+            <div class="family-icon" aria-hidden="true"><img src="bride-udiya.jpg" alt="Udiya" class="family-photo"></div>
             <p class="family-title">The Bride</p>
             <p class="family-name">Udiya</p>
-            <p class="family-parents">Beloved daughter of<br><strong>Parents' Names</strong><br><span style="color: var(--color-sindoor); font-weight: 500;">Bride's Family</span></p>
+            <p class="family-parents">Beloved daughter of<br><strong>Harsh Khandelwal &amp; Urmila Khandelwal</strong><br><span style="color: var(--color-sindoor); font-weight: 500;">Bride's Family</span></p>
           </article>
           <article class="family-card groom-card reveal">
-            <div class="family-icon" aria-hidden="true"><span class="family-initial">H</span></div>
+            <div class="family-icon" aria-hidden="true"><img src="groom-harsh.jpg" alt="Harsh" class="family-photo"></div>
             <p class="family-title">The Groom</p>
             <p class="family-name">Harsh</p>
-            <p class="family-parents">Beloved son of<br><strong>Parents' Names</strong><br><span style="color: var(--color-sage); font-weight: 500;">Groom's Family</span></p>
+            <p class="family-parents">Beloved son of<br><strong>Nawal Kishore Khandelwal &amp; Rekha Khandelwal</strong><br><span style="color: var(--color-sage); font-weight: 500;">Groom's Family</span></p>
           </article>
         </div>
         <p style="text-align: center; margin-top: 32px; font-family: var(--font-script); font-size: 28px; color: var(--color-sindoor);">#UdiyaWedsHarsh</p>
