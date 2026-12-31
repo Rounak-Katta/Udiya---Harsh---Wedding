@@ -1656,7 +1656,7 @@
   </button>
 
   <!-- Background music (local audio file) -->
-  <audio id="bgMusic" src="wedding-song.m4a" loop preload="auto"></audio>
+  <audio id="bgMusic" src="wedding-song.m4a" loop preload="auto" autoplay></audio>
 
   <script>
     // Countdown Timer - 15th Feb 2027, 4:00 PM IST
@@ -1817,19 +1817,22 @@
       }
     });
 
-    // Auto-start on first user interaction (click, keypress, scroll) —
-    // browsers require a user gesture before audio can play.
+    // Auto-start on the very first user gesture. On mobile (especially iOS),
+    // a "user activation" is only granted on a real input event in capture phase
+    // — pointerdown / touchstart fire the instant the screen is touched, whereas
+    // scroll is NOT a valid gesture and click is delayed. So we unlock on these
+    // and start audio immediately.
     function unlockOnFirstInteraction() {
       if (autoplayUnlocked) return;
       autoplayUnlocked = true;
       if (!userPaused) startMusic();
-      document.removeEventListener('click', unlockOnFirstInteraction);
-      document.removeEventListener('keydown', unlockOnFirstInteraction);
-      document.removeEventListener('scroll', unlockOnFirstInteraction);
+      window.removeEventListener('pointerdown', unlockOnFirstInteraction, true);
+      window.removeEventListener('touchstart', unlockOnFirstInteraction, true);
+      window.removeEventListener('keydown', unlockOnFirstInteraction, true);
     }
-    document.addEventListener('click', unlockOnFirstInteraction);
-    document.addEventListener('keydown', unlockOnFirstInteraction);
-    document.addEventListener('scroll', unlockOnFirstInteraction);
+    window.addEventListener('pointerdown', unlockOnFirstInteraction, true);
+    window.addEventListener('touchstart', unlockOnFirstInteraction, true);
+    window.addEventListener('keydown', unlockOnFirstInteraction, true);
 
     // Add spin animation for loader
     const style = document.createElement('style');
