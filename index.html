@@ -1163,43 +1163,6 @@
       animation: spin 20s linear infinite reverse;
     }
 
-    /* Nudge shown only when autoplay was blocked (e.g. iOS Safari) */
-    .music-nudge {
-      position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-      right: calc(110px + env(safe-area-inset-right, 0px));
-      z-index: 99;
-      background: var(--color-ivory);
-      border: 1px solid var(--color-gold);
-      color: var(--color-text);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-style: italic;
-      padding: 10px 16px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-royal);
-      animation: nudge-in 0.4s ease both;
-      pointer-events: none;
-      opacity: 0.95;
-    }
-    @keyframes nudge-in {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 0.95; transform: translateY(0); }
-    }
-    @media (max-width: 640px) {
-      .music-nudge {
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-        font-size: 13px;
-        padding: 8px 14px;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .music-nudge { animation: none; }
-    }
-
     /* Footer */
     footer {
       background: var(--color-ivory-warm);
@@ -1692,9 +1655,6 @@
     <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
   </button>
 
-  <!-- Nudge shown only when the browser blocked autoplay (e.g. iOS Safari) -->
-  <div class="music-nudge" id="musicNudge" role="status" aria-hidden="true">Tap anywhere for the music ♪</div>
-
   <!-- Background music (local audio file) -->
   <audio id="bgMusic" src="wedding-song.m4a" loop preload="auto" playsinline></audio>
 
@@ -1806,32 +1766,26 @@
     //
     // Autoplay note: desktop & Android can start on load; iOS Safari blocks
     // audible autoplay until the first touch (an OS rule no code can bypass).
-    // We try on load, fall back to the first gesture, and show a nudge in
-    // between so the guest knows to tap.
+    // We try on load, and fall back to the first gesture.
     const bgMusic = document.getElementById('bgMusic');
     const musicToggle = document.getElementById('musicToggle');
-    const musicNudge = document.getElementById('musicNudge');
     bgMusic.volume = 0.55;
     let userPaused = false;         // guest explicitly hit pause
     let loadAttemptDone = false;    // on-load play() has been issued
-    let nudgeDismissed = false;
 
     const SVG_PAUSE = '<svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
     const SVG_PLAY = '<svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
 
     // Single source of truth: the button reflects the REAL audio state,
-    // driven only by 'playing' / 'paused' — so it can never desync.
+    // driven only by 'playing' / 'pause' — so it can never desync.
     function renderMusicUi() {
-      const playing = bgMusic.playing && !bgMusic.paused;
+      // NOTE: AudioElement has no `.playing` property — use `paused` only.
+      const playing = !bgMusic.paused;
       musicToggle.setAttribute('aria-pressed', String(playing));
       if (playing) {
         musicToggle.classList.add('playing');
         musicToggle.setAttribute('aria-label', 'Pause background music');
         musicToggle.innerHTML = SVG_PAUSE;
-        if (musicNudge) {
-          musicNudge.hidden = true;
-          musicNudge.setAttribute('aria-hidden', 'true');
-        }
       } else {
         musicToggle.classList.remove('playing');
         musicToggle.setAttribute('aria-label', 'Play background music');
@@ -1841,31 +1795,22 @@
     bgMusic.addEventListener('playing', renderMusicUi);
     bgMusic.addEventListener('pause', renderMusicUi);
 
-    // Show the "tap for music" nudge when autoplay was refused and the guest
-    // hasn't explicitly muted. Hide it once something is playing.
-    function showNudge() {
-      if (!musicNudge || nudgeDismissed || userPaused) return;
-      if (bgMusic.playing && !bgMusic.paused) return;
-      musicNudge.hidden = false;
-      musicNudge.setAttribute('aria-hidden', 'false');
-    }
-
-    function playWithNudge() {
+    function tryPlay() {
       const p = bgMusic.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => { if (!userPaused) showNudge(); });
+        p.catch(() => { /* blocked — wait for the gesture unlock */ });
       }
     }
 
     musicToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (musicNudge) nudgeDismissed = true;
-      if (bgMusic.playing && !bgMusic.paused) {
+      // `.playing` is not a real AudioElement property — check `paused` only.
+      if (!bgMusic.paused) {
         userPaused = true;
         bgMusic.pause();
       } else {
         userPaused = false;
-        playWithNudge();
+        tryPlay();
       }
       renderMusicUi();
     });
@@ -1874,7 +1819,7 @@
     function tryStartOnLoad() {
       if (loadAttemptDone || userPaused) return;
       loadAttemptDone = true;
-      playWithNudge();
+      tryPlay();
     }
     tryStartOnLoad();
     window.addEventListener('load', tryStartOnLoad);
@@ -1882,12 +1827,17 @@
     // 2) Fallback: the very first real input unlocks it (iOS rule).
     //    Capture-phase pointerdown/touchstart fire the instant the screen is
     //    touched; scroll is not a valid gesture, so it's not used.
-    function unlockOnFirstInteraction() {
+    function unlockOnFirstInteraction(e) {
       window.removeEventListener('pointerdown', unlockOnFirstInteraction, true);
       window.removeEventListener('touchstart', unlockOnFirstInteraction, true);
       window.removeEventListener('keydown', unlockOnFirstInteraction, true);
+      // If the first touch is the music button itself, let that button's own
+      // click handler be the sole controller of playback. Starting it here too
+      // would make that same click see the song as already playing and pause it,
+      // so the button would look like it "does nothing".
+      if (e && e.target && e.target.closest && e.target.closest('#musicToggle')) return;
       if (userPaused) return;
-      playWithNudge();
+      tryPlay();
     }
     window.addEventListener('pointerdown', unlockOnFirstInteraction, true);
     window.addEventListener('touchstart', unlockOnFirstInteraction, true);
