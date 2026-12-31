@@ -642,7 +642,7 @@
       position: relative; z-index: 1;
     }
     .bride-card .family-photo { object-position: center 25%; }
-    .groom-card .family-photo { object-position: center 35%; }
+    .groom-card .family-photo { object-position: center 35%; object-fit: cover; transform: scale(1.1); }
     .family-initial {
       font-family: var(--font-script);
       font-size: 64px;
@@ -1165,11 +1165,15 @@
 
     /* Footer */
     footer {
-      background: var(--color-deep-maroon);
-      color: #FAF7F0;
+      background: var(--color-ivory-warm);
+      color: var(--color-text);
       padding: 100px 24px calc(50px + env(safe-area-inset-bottom, 0px)); text-align: center;
       position: relative;
       overflow: hidden;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(74, 99, 81, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(197, 155, 71, 0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c59b47' fill-opacity='0.02'%3E%3Cpath d='M120 24c-30 0-48 24-48 48s18 48 48 48 48-24 48-48S150 24 120 24zm0 12c19 0 36 17 36 36s-17 36-36 36-36-17-36-36 17-36 36-36z'/%3E%3Cpath d='M120 72c-18 0-30 15-30 26s12 26 30 26 30-15 30-26S138 72 120 72zm0 6c13 0 24 11 24 24s-11 24-24 24-24-11-24-24 11-24 24-24z'/%3E%3C/g%3E%3C/svg%3E");
     }
     footer::before {
       content: '';
@@ -1232,9 +1236,8 @@
     .footer-tagline {
       font-family: var(--font-heading);
       font-style: italic;
-      color: var(--color-marigold-light);
+      color: var(--color-sage-deep);
       margin-bottom: 32px;
-      opacity: 0.9;
       font-size: 20px;
       letter-spacing: 2px;
       position: relative;
@@ -1274,8 +1277,8 @@
     }
     .footer-divider::before { left: -36px; }
     .footer-divider::after { right: -36px; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-bottom: 40px; }
-    .footer-links a { font-size: 14px; color: #FAF7F0; opacity: 0.8; transition: opacity 0.25s, color 0.25s; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; position: relative; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-bottom: 14px; }
+    .footer-links a { font-size: 14px; color: var(--color-text); font-weight: 600; transition: color 0.25s; text-transform: uppercase; letter-spacing: 1.5px; position: relative; }
     .footer-links a::after {
       content: '';
       position: absolute;
@@ -1286,7 +1289,7 @@
       background: var(--color-gold);
       transition: width 0.3s ease;
     }
-    .footer-links a:hover { opacity: 1; color: var(--color-gold); }
+    .footer-links a:hover { color: var(--color-sindoor); }
     .footer-links a:hover::after { width: 100%; }
     .footer-hashtag {
       font-family: var(--font-script);
@@ -1309,7 +1312,7 @@
     }
     .footer-hashtag::before { left: -40px; }
     .footer-hashtag::after { right: -40px; }
-    .footer-copyright { font-size: 14px; color: #FAF7F0; opacity: 0.5; margin-top: 16px; }
+    .footer-copyright { font-size: 14px; color: var(--color-text-muted); margin-top: 16px; }
 
     /* Scroll Animations */
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
@@ -1357,11 +1360,6 @@
       color: var(--color-gold);
       opacity: 0.6;
       font-size: 20px;
-    }
-    .ornament-large {
-      font-size: 32px;
-      color: var(--color-sindoor);
-      opacity: 0.8;
     }
     .pattern-border {
       position: relative;
@@ -1424,7 +1422,6 @@
     <section id="home" class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
         <h1 id="hero-title" class="sr-only">Udiya &amp; Harsh Wedding Invitation</h1>
-        <div class="ornament-large" aria-hidden="true" style="margin-bottom: 16px;">✧</div>
         <div class="hero-monogram-wrapper" aria-hidden="true">
           <div class="hero-monogram">Udiya &amp; Harsh</div>
         </div>
@@ -1476,13 +1473,13 @@
             <div class="family-icon" aria-hidden="true"><img src="bride-udiya.jpg" alt="Udiya" class="family-photo"></div>
             <p class="family-title">The Bride</p>
             <p class="family-name">Udiya</p>
-            <p class="family-parents">Beloved daughter of<br><strong>Harsh Khandelwal &amp; Urmila Khandelwal</strong><br><span style="color: var(--color-sindoor); font-weight: 500;">Bride's Family</span></p>
+            <p class="family-parents">Beloved daughter of<br><strong>Harsh Khandelwal &amp; Urmila Khandelwal</strong><br><span style="color: var(--color-sindoor); font-weight: 500;">Khandelwal Family, Sanganer</span></p>
           </article>
           <article class="family-card groom-card reveal">
             <div class="family-icon" aria-hidden="true"><img src="groom-harsh.jpg" alt="Harsh" class="family-photo"></div>
             <p class="family-title">The Groom</p>
             <p class="family-name">Harsh</p>
-            <p class="family-parents">Beloved son of<br><strong>Nawal Kishore Khandelwal &amp; Rekha Khandelwal</strong><br><span style="color: var(--color-sage); font-weight: 500;">Groom's Family</span></p>
+            <p class="family-parents">Beloved son of<br><strong>Nawal Kishore Khandelwal &amp; Rekha Khandelwal</strong><br><span style="color: var(--color-sage); font-weight: 500;">Puriwala Family</span></p>
           </article>
         </div>
         <p style="text-align: center; margin-top: 32px; font-family: var(--font-script); font-size: 28px; color: var(--color-sindoor);">#UdiyaWedsHarsh</p>
@@ -1499,7 +1496,7 @@
           <div class="section-divider" aria-hidden="true"></div>
         </header>
         <p style="text-align: center; color: var(--color-text-light); margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto;">
-          All ceremonies take place in Jaipur, Rajasthan.
+          <!-- All ceremonies take place in Jaipur, Rajasthan. -->
         </p>
         <div class="events-timeline">
           <!-- Day 1 -->
@@ -1648,7 +1645,7 @@
         <a href="#events">Itinerary</a>
         <a href="#travel">Travel &amp; Stay</a>
       </nav>
-      <p class="footer-hashtag">#UdiyaWedsHarsh • 15–16 FEB 2027 • JAIPUR</p>
+      <p class="footer-hashtag">Udiya &amp; Harsh <span aria-hidden="true">•</span> 15th &amp; 16th Feb'27 <span aria-hidden="true">•</span> Jaipur</p>
       <p class="footer-copyright">&copy; 2027 Udiya &amp; Harsh. Made with love for our wedding.</p>
     </div>
   </footer>
@@ -1657,6 +1654,9 @@
   <button class="music-toggle playing" id="musicToggle" aria-label="Pause background music" aria-pressed="true">
     <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
   </button>
+
+  <!-- Background music (local audio file) -->
+  <audio id="bgMusic" src="wedding-song.m4a" loop preload="auto"></audio>
 
   <script>
     // Countdown Timer - 15th Feb 2027, 4:00 PM IST
@@ -1761,148 +1761,75 @@
       });
     });
 
-    // Music player — self-contained generative ambient loop (no external file)
+    // Background music — "Dilruba Dilnasheen (Indian Classical Instrumental) | Flute & Tabla Cover"
+    // by Classical Verse. Plays from a local audio file (wedding-song.m4a), loops.
+    const bgMusic = document.getElementById('bgMusic');
+    bgMusic.volume = 0.55;
+    let isPlaying = false;
+    let userPaused = false;
+    let autoplayUnlocked = false;
     const musicToggle = document.getElementById('musicToggle');
-    let audioCtx = null, masterGain = null, filterNode = null;
-    let isPlaying = true, schedulerId = null, chordIndex = 0;
-
-    // Calm, elegant chord progression (Am · F · C · G) with a sparse bell melody.
-    const CHORDS = [
-      [220.00, 261.63, 329.63, 392.00], // A m
-      [174.61, 220.00, 261.63, 329.63], // F
-      [261.63, 329.63, 392.00, 493.88], // C
-      [196.00, 246.94, 293.66, 392.00]  // G
-    ];
-    // Bell/arp scale (pentatonic-ish, higher register)
-    const SCALE = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-    const CHORD_SECONDS = 8;
-
-    function buildGraph() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      filterNode = audioCtx.createBiquadFilter();
-      filterNode.type = 'lowpass';
-      filterNode.frequency.value = 2400;
-      filterNode.Q.value = 0.4;
-      filterNode.connect(masterGain);
-      masterGain.connect(audioCtx.destination);
-    }
-
-    function playChord(freqs) {
-      const now = audioCtx.currentTime;
-      freqs.forEach((f, i) => {
-        [0, 6].forEach(detune => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = f;
-          osc.detune.value = detune * (i % 2 ? 1 : -1);
-          const peak = 0.06 / Math.sqrt(i + 1);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(peak, now + 2.5);
-          g.gain.linearRampToValueAtTime(peak * 0.7, now + CHORD_SECONDS - 1.5);
-          g.gain.linearRampToValueAtTime(0.0001, now + CHORD_SECONDS);
-          osc.connect(g).connect(filterNode);
-          osc.start(now);
-          osc.stop(now + CHORD_SECONDS + 0.5);
-        });
-      });
-    }
-
-    function playBell(freq) {
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
-      const p = audioCtx.createGain();
-      p.gain.value = 0.9;
-      osc.connect(g).connect(p).connect(filterNode);
-      osc.start(now);
-      osc.stop(now + 3);
-    }
-
-    function scheduleChord() {
-      if (!isPlaying) return;
-      playChord(CHORDS[chordIndex % CHORDS.length]);
-      // A couple of soft bells per bar
-      [0.4, 2.6, 4.2, 6.1].forEach((t) => {
-        setTimeout(() => {
-          if (isPlaying) playBell(SCALE[Math.floor(Math.random() * SCALE.length)]);
-        }, t * 1000);
-      });
-      chordIndex++;
-      schedulerId = setTimeout(scheduleChord, CHORD_SECONDS * 1000);
-    }
-
-    function startMusic() {
-      if (!audioCtx) buildGraph();
-      audioCtx.resume().then(() => {
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
-        masterGain.gain.exponentialRampToValueAtTime(0.5, now + 1.5);
-        chordIndex = 0;
-        scheduleChord();
-      });
-    }
-
-    function stopMusic() {
-      if (schedulerId) { clearTimeout(schedulerId); schedulerId = null; }
-      if (audioCtx && masterGain) {
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
-        setTimeout(() => { if (!isPlaying && audioCtx.state === 'running') audioCtx.suspend(); }, 900);
-      }
-    }
 
     const SVG_PAUSE = '<svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
     const SVG_PLAY = '<svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
 
-    musicToggle.addEventListener('click', () => {
-      // Mobile autoplay: audio can only start inside a user gesture.
-      // If the engine was never created, the "playing" default was silent —
-      // so the first tap on the button starts music instead of "stopping" it.
-      if (isPlaying && !audioCtx) {
-        startMusic();
-        return;
-      }
-      if (isPlaying) {
-        stopMusic();
-        musicToggle.classList.remove('playing');
-        musicToggle.setAttribute('aria-label', 'Play background music');
-        musicToggle.setAttribute('aria-pressed', 'false');
-        musicToggle.innerHTML = SVG_PLAY;
-        isPlaying = false;
-      } else {
-        startMusic();
+    function setMusicUiState(playing) {
+      isPlaying = playing;
+      musicToggle.setAttribute('aria-pressed', String(playing));
+      if (playing) {
         musicToggle.classList.add('playing');
         musicToggle.setAttribute('aria-label', 'Pause background music');
-        musicToggle.setAttribute('aria-pressed', 'true');
         musicToggle.innerHTML = SVG_PAUSE;
-        isPlaying = true;
+      } else {
+        musicToggle.classList.remove('playing');
+        musicToggle.setAttribute('aria-label', 'Play background music');
+        musicToggle.innerHTML = SVG_PLAY;
+      }
+    }
+
+    function startMusic() {
+      if (userPaused) return;
+      const p = bgMusic.play();
+      if (p && typeof p.catch === 'function') {
+        p.then(() => setMusicUiState(true)).catch(() => setMusicUiState(false));
+      } else {
+        setMusicUiState(true);
+      }
+    }
+
+    function pauseMusic() {
+      bgMusic.pause();
+      setMusicUiState(false);
+    }
+
+    bgMusic.addEventListener('play', () => setMusicUiState(true));
+    bgMusic.addEventListener('pause', () => { if (!isPlaying || userPaused) setMusicUiState(false); });
+
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      autoplayUnlocked = true;
+      if (isPlaying) {
+        userPaused = true;
+        pauseMusic();
+      } else {
+        userPaused = false;
+        startMusic();
       }
     });
 
-    // Auto-start music on first user interaction (click, keypress, scroll)
-    function autoStartMusic() {
-      if (isPlaying && !audioCtx) {
-        startMusic();
-      }
-      document.removeEventListener('click', autoStartMusic);
-      document.removeEventListener('keydown', autoStartMusic);
-      document.removeEventListener('scroll', autoStartMusic);
+    // Auto-start on first user interaction (click, keypress, scroll) —
+    // browsers require a user gesture before audio can play.
+    function unlockOnFirstInteraction() {
+      if (autoplayUnlocked) return;
+      autoplayUnlocked = true;
+      if (!userPaused) startMusic();
+      document.removeEventListener('click', unlockOnFirstInteraction);
+      document.removeEventListener('keydown', unlockOnFirstInteraction);
+      document.removeEventListener('scroll', unlockOnFirstInteraction);
     }
-    document.addEventListener('click', autoStartMusic);
-    document.addEventListener('keydown', autoStartMusic);
-    document.addEventListener('scroll', autoStartMusic);
+    document.addEventListener('click', unlockOnFirstInteraction);
+    document.addEventListener('keydown', unlockOnFirstInteraction);
+    document.addEventListener('scroll', unlockOnFirstInteraction);
 
     // Add spin animation for loader
     const style = document.createElement('style');
