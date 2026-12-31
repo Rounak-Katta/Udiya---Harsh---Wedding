@@ -1656,7 +1656,7 @@
   </button>
 
   <!-- Background music (local audio file) -->
-  <audio id="bgMusic" src="wedding-song.m4a" loop preload="auto" autoplay></audio>
+  <audio id="bgMusic" src="wedding-song.m4a" loop preload="auto" autoplay playsinline></audio>
 
   <script>
     // Countdown Timer - 15th Feb 2027, 4:00 PM IST
@@ -1817,6 +1817,21 @@
       }
     });
 
+    // Attempt to start the song the instant the page lands, without waiting for
+    // a tap. On desktop and Android Chrome this succeeds on load. iOS Safari
+    // still blocks audible autoplay without a gesture, so the unlock handlers
+    // below remain as the fallback there.
+    function tryStartOnLoad() {
+      if (autoplayUnlocked || userPaused) return;
+      const p = bgMusic.play();
+      if (p && typeof p.catch === 'function') {
+        p.then(() => { autoplayUnlocked = true; setMusicUiState(true); }).catch(() => setMusicUiState(false));
+      } else {
+        autoplayUnlocked = true;
+        setMusicUiState(true);
+      }
+    }
+
     // Auto-start on the very first user gesture. On mobile (especially iOS),
     // a "user activation" is only granted on a real input event in capture phase
     // — pointerdown / touchstart fire the instant the screen is touched, whereas
@@ -1833,6 +1848,11 @@
     window.addEventListener('pointerdown', unlockOnFirstInteraction, true);
     window.addEventListener('touchstart', unlockOnFirstInteraction, true);
     window.addEventListener('keydown', unlockOnFirstInteraction, true);
+
+    // Start on page load: try now, and retry once on the window 'load' event
+    // (in case the audio element hasn't finished binding when this script runs).
+    tryStartOnLoad();
+    window.addEventListener('load', tryStartOnLoad);
 
     // Add spin animation for loader
     const style = document.createElement('style');
