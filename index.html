@@ -2042,6 +2042,13 @@
     const SVG_PLAY = '<svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
 
     musicToggle.addEventListener('click', () => {
+      // Mobile autoplay: audio can only start inside a user gesture.
+      // If the engine was never created, the "playing" default was silent —
+      // so the first tap on the button starts music instead of "stopping" it.
+      if (isPlaying && !audioCtx) {
+        startMusic();
+        return;
+      }
       if (isPlaying) {
         stopMusic();
         musicToggle.classList.remove('playing');
